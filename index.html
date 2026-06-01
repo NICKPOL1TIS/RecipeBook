@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RecipeBook - Μοιράσου τις Συνταγές σου</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <div class="container header-container">
+        <h1>🍳 RecipeBook</h1>
+        <p>Μοιράσου τις μαγειρικές σου εμπειρίες και συνταγές με τον κόσμο!</p>
+    </div>
+
+    <div class="container" id="authSection">
+        <h3>Είσοδος / Εγγραφή</h3>
+        <input type="text" id="usernameInput" placeholder="Όνομα χρήστη (Username)" />
+        <input type="email" id="emailInput" placeholder="Email (Μόνο για νέα εγγραφή)" />
+        <input type="password" id="passwordInput" placeholder="Κωδικός πρόσβασης" />
+        
+        <div class="button-group">
+            <button id="loginBtn" class="btn-primary">Σύνδεση</button>
+            <button id="registerBtn" class="btn-success">Νέα Εγγραφή</button>
+        </div>
+    </div>
+
+    <div class="container" id="dashboardSection" style="display: none;">
+        <h3>Μοιράσου μια Συνταγή</h3>
+        
+        <input type="text" id="recipeTitleInput" placeholder="Τίτλος Συνταγής (π.χ. Παστίτσιο)" />
+        <input type="text" id="descInput" placeholder="Μια σύντομη περιγραφή της συνταγής..." />
+        
+        <textarea id="ingredientsInput" placeholder="Υλικά συνταγής (ένα ανά γραμμή):&#10;π.χ. 500γρ. μακαρόνια&#10;π.χ. 400γρ. κιμάς" rows="4"></textarea>
+        <textarea id="instructionsInput" placeholder="Οδηγίες / Εκτέλεση:&#10;π.χ. Βράζουμε τα μακαρόνια...&#10;π.χ. Ετοιμάζουμε τον κιμά..." rows="4"></textarea>
+        
+        <label for="imageInput" style="display:block; margin-bottom:5px; font-size:14px; color:#555;">Φωτογραφία Φαγητού (Προαιρετικά):</label>
+        <input type="file" id="imageInput" accept="image/jpeg, image/png, .jpg, .jpeg, .png" style="margin-bottom: 15px;" />
+        
+        <button id="addRecipeBtn" class="btn-primary" style="width: 100%;">Ανέβασμα Συνταγής</button>
+        <button id="logoutBtn" style="background-color: #dc3545; width: 100%; margin-top: 15px;">Αποσύνδεση</button>
+    </div>
+
+    <div class="container">
+        <h3>Πρόσφατες Συνταγές</h3>
+        <div id="recipeList">
+            <p class="loading-text">Φόρτωση συνταγών από τη βάση...</p>
+        </div>
+    </div>
+
+    <script src="js/index.js"></script>
+</body>
+</html>
